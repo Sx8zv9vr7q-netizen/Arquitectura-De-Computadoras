@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unidad 3 · Arquitectura de computadoras | Arquitectura de Computadoras</title>
+<meta name="description" content="Unidad 3: Arquitectura de computadoras. El chipset y sus controladores, aplicaciones del hardware y ambientes de servicio.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Unidad 3 · Arquitectura de computadoras | Arquitectura de Computadoras">
+<meta property="og:description" content="Unidad 3: Arquitectura de computadoras. El chipset y sus controladores, aplicaciones del hardware y ambientes de servicio.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Instrument+Serif&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>/* aplica el tema guardado antes de pintar (evita parpadeo) */try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head><body data-page="unidad-3">
+<a class="skip" href="#main">Saltar al contenido</a>
+<noscript><div class="noscript">Activa JavaScript para ver las animaciones, las pestañas y los archivos.</div></noscript>
+
+<!-- ===================== ENCABEZADO ===================== -->
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="Inicio · Arquitectura de Computadoras">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="16" height="16" rx="3"/><rect x="12.5" y="12.5" width="7" height="7" rx="1.5" fill="#fff" stroke="none"/><path d="M12 4v4M16 4v4M20 4v4M12 24v4M16 24v4M20 24v4M4 12h4M4 16h4M4 20h4M24 12h4M24 16h4M24 20h4"/></svg></span>
+      <span class="brand-txt"><small>Instituto Tecnológico de Saltillo</small><strong>Arquitectura de Computadoras</strong></span>
+    </a>
+    <nav class="main-nav" aria-label="Principal">
+      <ul class="links" id="nav-links">
+        <li><a class="nav-pill glass" href="index.html">Inicio</a></li>
+        <li><a class="nav-pill glass" href="unidad-1.html">Unidad 1</a></li>
+        <li><a class="nav-pill glass" href="unidad-2.html">Unidad 2</a></li>
+        <li><a class="nav-pill glass" href="unidad-3.html" aria-current="page">Unidad 3</a></li>
+        <li><a class="nav-pill glass" href="unidad-4.html">Unidad 4</a></li>
+      </ul>
+      <button class="icon-btn glass theme-btn" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg></button>
+      <button class="icon-btn glass menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs reveal" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Unidad 3</span></nav>
+
+    <section class="unit-hero">
+      <div>
+        <h1 class="reveal">Unidad <span class="n">3</span></h1>
+        <p class="subtitle reveal" style="--rd:.08s">Arquitectura de computadoras</p>
+      </div>
+      <div class="unit-pager reveal" style="--rd:.16s"><a class="icon-btn glass" href="unidad-2.html" aria-label="Unidad anterior (2)" title="Unidad 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></a><a class="icon-btn glass" href="unidad-4.html" aria-label="Siguiente unidad (4)" title="Unidad 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
+    </section>
+
+    <!-- ============ BOTONES LIQUID GLASS: Información · Presentación · Prácticas ============ -->
+    <div class="tabs-wrap reveal" style="--rd:.2s">
+      <div class="tabs glass refract" role="tablist" aria-label="Secciones de la Unidad 3">
+        <span class="tab-ind" aria-hidden="true"></span>
+        <button class="tab" role="tab" type="button" id="tab-info" data-tab="info" aria-controls="panel-info" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>Información</button>
+        <button class="tab" role="tab" type="button" id="tab-presentacion" data-tab="presentacion" aria-controls="panel-presentacion" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>Presentación<span class="count" data-tab-count="presentaciones">0</span></button>
+        <button class="tab" role="tab" type="button" id="tab-practicas" data-tab="practicas" aria-controls="panel-practicas" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Prácticas<span class="count" data-tab-count="practicas">0</span></button>
+      </div>
+    </div>
+
+    <!-- ===================== PESTAÑA: INFORMACIÓN (seleccionada por defecto) ===================== -->
+    <section class="panel" id="panel-info" role="tabpanel" aria-labelledby="tab-info">
+      <div class="info-layout">
+        <aside class="toc glass">
+          <button class="toc-toggle btn btn-sm glass" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg> Temario de la unidad <span aria-hidden="true">▾</span></button>
+          <h2>Temario</h2>
+          <nav aria-label="Temario de la Unidad 3"><ol id="toc-list"></ol></nav>
+        </aside>
+        <article class="content">
+<!-- ============ 3.1 ============ -->
+<section class="topic">
+  <div class="topic-h reveal"><span class="badge">3.1</span><h2 id="t3-1" data-num="3.1" data-toc="Chipset">Chipset</h2></div>
+  <p class="intro reveal">El chipset es el <strong>centro de comunicaciones de la tarjeta madre</strong>: controla y organiza los datos entre el procesador y el resto de componentes (RAM, discos, tarjeta gráfica, USB, teclado, mouse). Es como un controlador de tráfico que organiza, prioriza y encamina los datos para que nada choque.</p>
+  <div class="sub">
+    <p>También determina la <strong>compatibilidad</strong>: si una CPU o una memoria no «hablan el mismo idioma» que el chipset, no funcionarán o lo harán con limitaciones. No hay que confundirlo con la CPU: <em>si la CPU es el cerebro, el chipset es el sistema nervioso</em>.</p>
+    <figure class="figure reveal">
+      <svg viewBox="0 0 760 330" width="760" role="img" aria-label="Comparación entre chipset tradicional con puente norte y sur, y chipset moderno con PCH">
+        <text x="180" y="22" text-anchor="middle" class="d-txt" style="font-weight:800">Tradicional</text>
+        <rect x="120" y="36" width="120" height="44" rx="12" class="d-hi"/><text x="180" y="63" text-anchor="middle" class="d-txt-w">CPU</text>
+        <line x1="180" y1="80" x2="180" y2="116" class="d-line"/>
+        <rect x="100" y="116" width="160" height="44" rx="12" fill="#ff9500"/><text x="180" y="143" text-anchor="middle" class="d-txt-w">Puente norte</text>
+        <line x1="100" y1="138" x2="62" y2="138" class="d-line"/><rect x="6" y="118" width="56" height="40" rx="10" class="d-box"/><text x="34" y="143" text-anchor="middle" class="d-sm" style="font-weight:700">RAM</text>
+        <line x1="260" y1="138" x2="298" y2="138" class="d-line"/><rect x="298" y="118" width="58" height="40" rx="10" class="d-box"/><text x="327" y="143" text-anchor="middle" class="d-sm" style="font-weight:700">Video</text>
+        <line x1="180" y1="160" x2="180" y2="200" class="d-line flow" stroke="#ff9500"/>
+        <rect x="100" y="200" width="160" height="44" rx="12" fill="#34c759"/><text x="180" y="227" text-anchor="middle" class="d-txt-w">Puente sur</text>
+        <line x1="180" y1="244" x2="180" y2="270" class="d-line"/>
+        <rect x="20" y="270" width="72" height="36" rx="10" class="d-box"/><text x="56" y="293" text-anchor="middle" class="d-sm">USB</text>
+        <rect x="100" y="270" width="72" height="36" rx="10" class="d-box"/><text x="136" y="293" text-anchor="middle" class="d-sm">Discos</text>
+        <rect x="180" y="270" width="72" height="36" rx="10" class="d-box"/><text x="216" y="293" text-anchor="middle" class="d-sm">Audio</text>
+        <rect x="260" y="270" width="72" height="36" rx="10" class="d-box"/><text x="296" y="293" text-anchor="middle" class="d-sm">BIOS</text>
+        <line x1="380" y1="20" x2="380" y2="310" stroke="var(--line-2)" stroke-dasharray="4 6"/>
+        <text x="580" y="22" text-anchor="middle" class="d-txt" style="font-weight:800">Moderno</text>
+        <rect x="480" y="36" width="200" height="84" rx="14" class="d-hi"/><text x="580" y="66" text-anchor="middle" class="d-txt-w">CPU</text><text x="580" y="88" text-anchor="middle" class="d-txt-w" style="font-size:12px;font-weight:500">+ controlador de memoria</text><text x="580" y="106" text-anchor="middle" class="d-txt-w" style="font-size:12px;font-weight:500">+ líneas PCIe</text>
+        <line x1="480" y1="78" x2="446" y2="78" class="d-line"/><rect x="392" y="58" width="54" height="40" rx="10" class="d-box"/><text x="419" y="83" text-anchor="middle" class="d-sm" style="font-weight:700">RAM</text>
+        <line x1="680" y1="78" x2="700" y2="78" class="d-line"/><rect x="700" y="58" width="56" height="40" rx="10" class="d-box"/><text x="728" y="83" text-anchor="middle" class="d-sm" style="font-weight:700">GPU</text>
+        <line x1="580" y1="120" x2="580" y2="190" class="d-bus" stroke="#bf5af2"/><line x1="580" y1="120" x2="580" y2="190" stroke="#fff" stroke-width="2" class="flow"/>
+        <text x="594" y="160" class="d-sm" style="font-weight:700">DMI / enlace punto a punto</text>
+        <rect x="500" y="190" width="160" height="50" rx="12" fill="#34c759"/><text x="580" y="220" text-anchor="middle" class="d-txt-w">PCH / FCH</text>
+        <line x1="580" y1="240" x2="580" y2="270" class="d-line"/>
+        <rect x="420" y="270" width="72" height="36" rx="10" class="d-box"/><text x="456" y="293" text-anchor="middle" class="d-sm">USB</text>
+        <rect x="500" y="270" width="72" height="36" rx="10" class="d-box"/><text x="536" y="293" text-anchor="middle" class="d-sm">SATA</text>
+        <rect x="580" y="270" width="72" height="36" rx="10" class="d-box"/><text x="616" y="293" text-anchor="middle" class="d-sm">Red</text>
+        <rect x="660" y="270" width="72" height="36" rx="10" class="d-box"/><text x="696" y="293" text-anchor="middle" class="d-sm">Audio</text>
+      </svg>
+      <figcaption>El puente norte se integró a la CPU; el puente sur evolucionó al PCH (Intel) o FCH (AMD).</figcaption>
+    </figure>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-1" data-num="3.1.1" data-toc="Unidad central de procesamiento"><span class="n-tag">3.1.1</span>Unidad Central de Procesamiento (CPU)</h3>
+    <p>La CPU procesa las instrucciones y se apoya en el chipset para enviar y recibir datos de la memoria y los periféricos. Recibe las señales de reloj y envía direcciones y señales de control para que el chipset las enrute al destino correcto.</p>
+    <div class="cards">
+      <div class="mini"><h5>Unidad de control (CU)</h5><p>Busca instrucciones, las decodifica y envía señales de control.</p></div>
+      <div class="mini"><h5>ALU</h5><p>Sumas, restas y operaciones lógicas (AND, OR, NOT).</p></div>
+      <div class="mini"><h5>Registros</h5><p>Espacios ultrarrápidos para datos e instrucciones en uso inmediato.</p></div>
+      <div class="mini"><h5>Caché L1 · L2 · L3</h5><p>L1 y L2 por núcleo; L3 compartida para acelerar la comunicación entre núcleos.</p></div>
+    </div>
+    <h4>Conceptos clave de rendimiento</h4>
+    <ul>
+      <li><strong>Núcleo físico:</strong> unidad de procesamiento independiente dentro de la CPU.</li>
+      <li><strong>Multihilo (Hyper-Threading / SMT):</strong> un núcleo físico ejecuta dos hilos simultáneamente.</li>
+      <li><strong>Frecuencia (GHz):</strong> ciclos de reloj por segundo.</li>
+      <li><strong>IPC (instrucciones por ciclo):</strong> eficiencia de la arquitectura, independiente de los GHz. Rendimiento ≈ IPC × frecuencia × núcleos.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-2" data-num="3.1.2" data-toc="Controlador de bus"><span class="n-tag">3.1.2</span>Controlador de bus</h3>
+    <p>Un bus es el camino por donde viajan los datos; el <strong>controlador de bus</strong> organiza ese tráfico.</p>
+    <div class="cards">
+      <div class="mini"><h5>Arbitraje</h5><p>Decide qué dispositivo usa el bus cuando varios lo piden a la vez.</p></div>
+      <div class="mini"><h5>Control de acceso</h5><p>Da o niega permiso para evitar choques de datos.</p></div>
+      <div class="mini"><h5>Sincronización</h5><p>Hace que dispositivos de distinta velocidad se entiendan.</p></div>
+      <div class="mini"><h5>Traducción entre buses</h5><p>Conecta buses de diferente ancho o velocidad (RAM ↔ USB).</p></div>
+      <div class="mini"><h5>Señales de control</h5><p>Envía las órdenes de lectura, escritura y reloj.</p></div>
+    </div>
+    <p><strong>Maestro (bus master):</strong> inicia la comunicación, por ejemplo la CPU o el DMA. <strong>Esclavo:</strong> responde, por ejemplo la memoria. Métodos de arbitraje: <strong>en cadena</strong> (daisy chain), <strong>por consulta</strong> (polling) y <strong>por petición independiente</strong>.</p>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Transmisión</th><th>Cómo envía</th><th>Ejemplos</th></tr></thead>
+      <tbody>
+        <tr><td>Paralelo</td><td>Varios bits a la vez por varias líneas</td><td>PCI antiguo, bus interno de datos</td></tr>
+        <tr><td>Serie</td><td>Bit por bit, a muy alta velocidad</td><td>PCI Express, USB, SATA</td></tr>
+      </tbody></table></div>
+    <div class="widget reveal" id="w-bus">
+      <div class="widget-h"><span class="pill">Calcula</span> Ancho de banda, reloj y memoria direccionable</div>
+      <div class="w-row">
+        <div class="field"><label for="bus-w">Ancho del bus de datos</label><select id="bus-w"><option value="8">8 bits</option><option value="16">16 bits</option><option value="32">32 bits</option><option value="64" selected>64 bits</option><option value="128">128 bits</option></select></div>
+        <div class="field"><label for="bus-f">Frecuencia (MHz)</label><input id="bus-f" type="number" min="1" max="10000" value="3200"></div>
+        <div class="field"><label for="bus-t">Transferencias por ciclo</label><select id="bus-t"><option value="1" selected>1 (SDR)</option><option value="2">2 (DDR)</option><option value="4">4 (QDR)</option></select></div>
+        <div class="field"><label for="bus-a">Bus de direcciones</label><select id="bus-a"><option value="16">16 bits</option><option value="20">20 bits (8086)</option><option value="32" selected>32 bits</option><option value="48">48 bits</option><option value="64">64 bits</option></select></div>
+      </div>
+      <svg class="clock-wave" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path id="clk-path" d=""/></svg>
+      <div class="out-grid">
+        <div class="out"><span>Ancho de banda</span><b id="bus-bw">—</b></div>
+        <div class="out"><span>Periodo del reloj</span><b id="bus-per">—</b></div>
+        <div class="out"><span>Memoria direccionable</span><b id="bus-mem">—</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-3" data-num="3.1.3" data-toc="Puertas de E/S"><span class="n-tag">3.1.3</span>Puertos y puertas de entrada/salida (E/S)</h3>
+    <p>Interfaces físicas y lógicas que permiten transferir datos entre la CPU/memoria y los periféricos. Funcionan como <strong>puente</strong> que traduce la información entre el bus del sistema y los controladores de cada dispositivo.</p>
+    <div class="cards">
+      <div class="mini"><h5>Serie</h5><p>Datos bit a bit: USB, Ethernet, SATA.</p></div>
+      <div class="mini"><h5>Paralelo</h5><p>Varios bits simultáneos: bus de datos interno, puerto de impresora antiguo.</p></div>
+      <div class="mini"><h5>Mapeados en memoria (MMIO)</h5><p>Comparten el espacio de direcciones de la RAM; se accede con instrucciones normales de memoria.</p></div>
+      <div class="mini"><h5>Mapeados en E/S (aislados)</h5><p>Espacio de direcciones propio e instrucciones especiales (<span class="kw">IN</span> / <span class="kw">OUT</span> en x86).</p></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-4" data-num="3.1.4" data-toc="Controlador de interrupciones"><span class="n-tag">3.1.4</span>Controlador de interrupciones</h3>
+    <p>Componente que gestiona las peticiones de interrupción de todos los módulos de E/S. Cada módulo conecta sus líneas de petición y reconocimiento al controlador; así el procesador solo necesita <strong>una línea de petición y una de reconocimiento</strong>.</p>
+    <ul>
+      <li>Establece una <strong>política de prioridades</strong> entre los módulos de E/S.</li>
+      <li>Identifica qué módulo necesita atención e informa al procesador.</li>
+      <li>Entrega el número (vector) de la interrupción para que la CPU ejecute la rutina correcta.</li>
+    </ul>
+    <div class="callout"><span class="ci">🧩</span><p>Ejemplo clásico: el <strong>Intel 8259 PIC</strong> maneja 8 líneas (IRQ0–IRQ7); dos en cascada dan 15 IRQ en las PC antiguas. Hoy se usa el <strong>APIC</strong>, que reparte interrupciones entre varios núcleos.</p></div>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-5" data-num="3.1.5" data-toc="Controlador DMA"><span class="n-tag">3.1.5</span>Controlador de acceso directo a memoria (DMA)</h3>
+    <p>Circuito del chipset que transfiere datos entre los periféricos y la RAM <strong>sin pasar por la CPU</strong>. Permite que discos, redes o tarjetas de sonido muevan grandes bloques de datos.</p>
+    <ol class="steps">
+      <li><b>Petición</b>El periférico pide acceso al DMA.</li>
+      <li><b>Bus</b>El DMA solicita a la CPU liberar el bus.</li>
+      <li><b>Transferencia</b>La CPU cede el bus y el DMA escribe directo en la RAM.</li>
+      <li><b>Aviso (IRQ)</b>Al terminar, el DMA interrumpe a la CPU: los datos están listos.</li>
+    </ol>
+    <p><strong>Beneficio:</strong> la CPU no pierde tiempo copiando byte por byte y queda libre para otros procesos.</p>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-6" data-num="3.1.6" data-toc="Circuitos de temporización"><span class="n-tag">3.1.6</span>Circuitos de temporización</h3>
+    <p>Generan el <strong>reloj</strong> de la computadora: una onda cuadrada que marca el ritmo para que todo trabaje coordinado. Normalmente parten de un <strong>cristal de cuarzo</strong> y circuitos PLL que multiplican la frecuencia.</p>
+    <div class="cards">
+      <div class="mini"><h5>Ciclo de reloj</h5><p>Cada subida y bajada completa de la señal.</p></div>
+      <div class="mini"><h5>Frecuencia (Hz)</h5><p>Ciclos por segundo. 1 MHz = 10⁶ ciclos/s · 1 GHz = 10⁹ ciclos/s.</p></div>
+      <div class="mini"><h5>Periodo</h5><p>Lo que dura un ciclo: T = 1 / f. A 1 GHz, cada ciclo dura 1 ns.</p></div>
+    </div>
+    <p>El reloj sincroniza a la CPU, la memoria y los buses; cada paso del ciclo de instrucción ocurre al ritmo del reloj. Más frecuencia normalmente significa más velocidad, pero también <strong>más calor y consumo</strong>. Puedes probarlo en la calculadora de 3.1.2.</p>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-7" data-num="3.1.7" data-toc="Circuitos de control"><span class="n-tag">3.1.7</span>Circuitos de control</h3>
+    <p>Controladores electrónicos que gestionan, coordinan y sincronizan la transferencia de datos entre la CPU/memoria y los periféricos. Interpretan las órdenes de la CPU, gestionan las señales de reloj y verifican el estado del periférico (ocupado, listo, error) antes de transferir.</p>
+    <div class="cards">
+      <div class="mini"><h5>Registros de estado, control y datos</h5><p>Guardan las órdenes, el estado actual y los datos en tránsito.</p></div>
+      <div class="mini"><h5>Lógica de decodificación</h5><p>Reconoce la dirección asignada a su dispositivo.</p></div>
+      <div class="mini"><h5>Mecanismos</h5><p>E/S programada (polling), interrupciones o DMA.</p></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-1-8" data-num="3.1.8" data-toc="Circuitos de video"><span class="n-tag">3.1.8</span>Circuitos (controladores) de video</h3>
+    <p>También llamados adaptadores gráficos. Procesan y envían la información visual de la computadora al monitor, convirtiendo datos digitales en señales que la pantalla puede mostrar.</p>
+    <div class="cards">
+      <div class="mini"><h5>Intermediario CPU ↔ monitor</h5><p>Reciben instrucciones de la CPU y la memoria, procesan las imágenes y controlan su presentación.</p></div>
+      <div class="mini"><h5>VRAM</h5><p>Memoria de video propia para imágenes, colores, texturas, cuadros (frames) y resolución.</p></div>
+      <div class="mini"><h5>GPU</h5><p>Procesador gráfico con miles de núcleos simples, mucho más rápido que la CPU en cálculos gráficos.</p></div>
+      <div class="mini"><h5>Integrado vs. dedicado</h5><p>Integrado: dentro de la CPU, comparte la RAM. Dedicado: tarjeta con GPU y VRAM propias.</p></div>
+    </div>
+    <div class="callout"><span class="ci">🖥️</span><p>Un solo cuadro Full HD (1920 × 1080 píxeles × 4 bytes) ocupa ≈ 8.3 MB; a 60 cuadros por segundo son ≈ 500 MB/s solo para refrescar la pantalla.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3.2 ============ -->
+<section class="topic">
+  <div class="topic-h reveal"><span class="badge">3.2</span><h2 id="t3-2" data-num="3.2" data-toc="Aplicaciones">Aplicaciones</h2></div>
+  <p class="intro reveal">Cómo el hardware (procesadores, buses, memoria y periféricos) se diseña, selecciona y optimiza para tareas o entornos específicos.</p>
+  <div class="sub">
+    <ul>
+      <li><strong>Adecuación de hardware:</strong> evaluar la potencia, el ancho de banda y la capacidad de E/S que requiere cada tipo de software (cómputo gráfico, tiempo real, bases de datos).</li>
+      <li><strong>Integración sistema-periférico:</strong> relación entre controladores del chipset, memoria y las interfaces (E/S, almacenamiento y alimentación) para operar con estabilidad y eficiencia.</li>
+      <li>Las aplicaciones enlazan las especificaciones técnicas con las necesidades reales del usuario o de la industria.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-2-1" data-num="3.2.1" data-toc="Entrada/Salida"><span class="n-tag">3.2.1</span>Entrada / Salida</h3>
+    <p>Dispositivos que permiten a la computadora <strong>recibir</strong> información (entrada) y <strong>mostrarla o sacarla</strong> (salida).</p>
+    <div class="cards">
+      <div class="mini"><h5>Entrada</h5><p>Teclado, mouse, micrófono, cámara, escáner.</p></div>
+      <div class="mini"><h5>Salida</h5><p>Monitor, bocinas, impresora, proyector.</p></div>
+      <div class="mini"><h5>Ambas</h5><p>Pantalla táctil, memoria USB, tarjeta de red, disco externo.</p></div>
+    </div>
+    <p>Se conectan por puertos como USB, HDMI, audio, Ethernet o Bluetooth. Cada dispositivo tiene un <strong>controlador</strong> que traduce entre él y la computadora. La CPU se comunica con ellos de tres formas: <strong>E/S programada</strong> (pregunta todo el tiempo), <strong>interrupciones</strong> (el dispositivo avisa) y <strong>DMA</strong> (datos directo a memoria).</p>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-2-2" data-num="3.2.2" data-toc="Almacenamiento"><span class="n-tag">3.2.2</span>Almacenamiento</h3>
+    <p>Subsistema que conserva instrucciones y datos, organizado en una jerarquía que equilibra costo, velocidad y capacidad.</p>
+    <figure class="figure reveal">
+      <div class="pyramid">
+        <div style="--i:0;width:36%;background:#bf5af2">Registros <small>dentro de la CPU</small></div>
+        <div style="--i:1;width:50%;background:#5e5ce6">Caché L1 · L2 · L3 <small>SRAM</small></div>
+        <div style="--i:2;width:66%;background:#0a84ff">Memoria principal <small>DRAM · volátil</small></div>
+        <div style="--i:3;width:84%;background:#00c7be">Almacenamiento secundario <small>SSD NVMe/SATA · HDD · no volátil</small></div>
+      </div>
+    </figure>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Dispositivo</th><th>Tecnología</th><th>Velocidad típica</th></tr></thead>
+      <tbody>
+        <tr><td>HDD</td><td>Platos magnéticos y cabezal mecánico</td><td>≈ 100–250 MB/s</td></tr>
+        <tr><td>SSD SATA</td><td>Memoria flash NAND por SATA III</td><td>≈ hasta 550 MB/s</td></tr>
+        <tr><td>SSD NVMe</td><td>Flash NAND por PCI Express</td><td>≈ 3 000–14 000 MB/s</td></tr>
+      </tbody></table></div>
+    <p>Mecanismos clave: el <strong>principio de localidad</strong> (base de la caché), el <strong>mapeo de memoria</strong> (la CPU usa el bus de direcciones para ubicar cada celda) y el <strong>DMA</strong> (bloques completos del disco a la RAM sin la CPU).</p>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-2-3" data-num="3.2.3" data-toc="Fuentes de alimentación"><span class="n-tag">3.2.3</span>Fuentes de alimentación</h3>
+    <p>Convierten la corriente alterna de la red eléctrica en los voltajes de corriente directa que necesitan los componentes, y ofrecen protección ante fluctuaciones como sobretensiones. En una PC (formato ATX) entregan principalmente <span class="kw">+12 V</span>, <span class="kw">+5 V</span> y <span class="kw">+3.3 V</span>.</p>
+    <div class="pros-cons">
+      <div class="pro" style="background:rgba(10,132,255,.07);border-color:rgba(10,132,255,.3)"><h5 style="color:#0a84ff">Fuente lineal</h5><p>Transformador (reduce tensión) → rectificador (alterna a onda completa) → filtro (a continua) → regulador (mantiene el voltaje estable).</p><p style="margin:0">Simple y con poco ruido eléctrico, pero <b>menos eficiente</b>: parte de la energía se pierde como calor en la regulación; además es más pesada y voluminosa.</p></div>
+      <div class="pro" style="background:rgba(191,90,242,.07);border-color:rgba(191,90,242,.3)"><h5 style="color:#bf5af2">Fuente conmutada</h5><p>Rectificador → conmutador (transistores que encienden y apagan a alta frecuencia) → transformador → segundo rectificador → salida.</p><p style="margin:0"><b>Mucho más eficiente</b>, de menor tamaño y con menos calentamiento. Es la que usan las computadoras.</p></div>
+    </div>
+    <div class="callout"><span class="ci">🔌</span><p>La certificación <strong>80 PLUS</strong> (Bronze, Gold, Platinum…) indica qué tan eficiente es una fuente: una 80 PLUS garantiza al menos 80 % de eficiencia a cargas típicas.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3.3 ============ -->
+<section class="topic">
+  <div class="topic-h reveal"><span class="badge">3.3</span><h2 id="t3-3" data-num="3.3" data-toc="Ambientes de servicio">Ambientes de servicio</h2></div>
+  <p class="intro reveal">Infraestructuras y plataformas de cómputo (hardware, servidores, redes y almacenamiento) diseñadas para ejecutar y mantener operativas las aplicaciones que prestan servicios a distintos sectores.</p>
+  <div class="sub">
+    <div class="cards">
+      <div class="mini"><span class="ico">🟢</span><h5>Disponibilidad</h5><p>Que el servicio esté activo cuando se necesite.</p></div>
+      <div class="mini"><span class="ico">📈</span><h5>Escalabilidad</h5><p>Que el sistema crezca si aumentan los usuarios o los datos.</p></div>
+      <div class="mini"><span class="ico">🛡️</span><h5>Seguridad y tolerancia a fallos</h5><p>Que la información esté protegida y el sistema no se caiga ante un error.</p></div>
+    </div>
+    <p>Cada ambiente exige un diseño distinto: no es lo mismo un punto de venta de un negocio local que un servidor industrial o un centro de datos de comercio electrónico con millones de visitas.</p>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-3-1" data-num="3.3.1" data-toc="Negocios"><span class="n-tag">3.3.1</span>Negocios</h3>
+    <p>Cómo se usa la arquitectura de computadoras dentro de una empresa: qué equipos necesita para trabajar bien.</p>
+    <div class="cards">
+      <div class="mini"><h5>Equipos de trabajo</h5><p>Computadoras y laptops para facturar, hacer documentos y atender clientes.</p></div>
+      <div class="mini"><h5>Servidores</h5><p>Guardan y comparten la información: clientes, ventas, inventario.</p></div>
+      <div class="mini"><h5>Redes</h5><p>Cableadas y WiFi para que todo esté conectado.</p></div>
+      <div class="mini"><h5>Punto de venta (TPV)</h5><p>Caja, lector de código de barras, impresora de tickets, terminal de tarjetas.</p></div>
+      <div class="mini"><h5>ERP e inventarios</h5><p>Controlan productos, compras y ventas.</p></div>
+      <div class="mini"><h5>Respaldo y nube</h5><p>Para no perder información.</p></div>
+    </div>
+    <div class="callout"><span class="ci">🛒</span><p><b>Ejemplo:</b> una tienda tiene su caja con lector de códigos (E/S), una computadora que registra la venta, un servidor que actualiza el inventario y una red que conecta todo; cuando vendes algo, el inventario se descuenta solo.</p></div>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-3-2" data-num="3.3.2" data-toc="Industria"><span class="n-tag">3.3.2</span>Industria</h3>
+    <p>Abarca tanto la <strong>industria de semiconductores</strong> que diseña y fabrica el hardware, como el uso de computadoras en <strong>fábricas y procesos industriales</strong>.</p>
+    <h4>Industria del hardware</h4>
+    <div class="cards">
+      <div class="mini"><h5>Diseñadores fabless</h5><p>Crean arquitecturas sin fábrica propia: NVIDIA, AMD, Apple, Qualcomm; licencian diseños como ARM.</p></div>
+      <div class="mini"><h5>Fundidoras (foundries)</h5><p>Fabrican los chips en obleas de silicio: TSMC, Samsung Foundry, Intel Foundry.</p></div>
+      <div class="mini"><h5>EDA e IP</h5><p>Software de diseño de circuitos y bloques reutilizables: Synopsys, Cadence.</p></div>
+    </div>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>Arquitectura</th><th>Dónde domina</th></tr></thead>
+      <tbody>
+        <tr><td>x86</td><td>Computadoras de escritorio, servidores y centros de datos (Intel, AMD)</td></tr>
+        <tr><td>ARM</td><td>Dispositivos móviles, eficiencia energética e infraestructura en la nube</td></tr>
+        <tr><td>RISC-V</td><td>Código abierto, en rápido crecimiento en sistemas embebidos e IA</td></tr>
+      </tbody></table></div>
+    <p><strong>Tendencias:</strong> aceleradores de IA (GPU, TPU, NPU) para cómputo matricial y paralelo, y una cadena de suministro global concentrada en pocos puntos de manufactura y empaquetado avanzado.</p>
+    <h4>Cómputo en la planta</h4>
+    <ul>
+      <li><strong>PLC</strong> (controladores lógicos programables): computadoras robustas que controlan máquinas en tiempo real.</li>
+      <li><strong>SCADA</strong>: sistemas que supervisan y controlan procesos completos desde una central.</li>
+      <li><strong>PC industriales y cómputo en el borde (edge)</strong>: resisten polvo, vibración y temperatura, y procesan datos de sensores junto a las máquinas.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <h3 id="t3-3-3" data-num="3.3.3" data-toc="Comercio electrónico"><span class="n-tag">3.3.3</span>Comercio electrónico</h3>
+    <p>Proceso de compraventa de bienes y servicios a través de Internet, entre empresas, consumidores o ambos.</p>
+    <div class="cards">
+      <div class="mini"><h5>B2C</h5><p>Empresa a consumidor: tiendas en línea, incluidas las de minoristas con tiendas físicas.</p></div>
+      <div class="mini"><h5>B2B</h5><p>Entre empresas, incluso productos digitales para uso empresarial.</p></div>
+      <div class="mini"><h5>C2C y economía colaborativa</h5><p>Plataformas que conectan personas, como viajes compartidos o mercados de segunda mano.</p></div>
+      <div class="mini"><h5>Comercio social</h5><p>Compras dentro de redes sociales como Facebook o Instagram.</p></div>
+    </div>
+    <h4>¿Qué arquitectura lo sostiene?</h4>
+    <ol class="steps">
+      <li><b>CDN</b>Servidores distribuidos que entregan imágenes y páginas cerca del usuario.</li>
+      <li><b>Balanceadores</b>Reparten las visitas entre muchos servidores web.</li>
+      <li><b>Servidores de aplicación</b>Procesan carritos, cuentas y pedidos.</li>
+      <li><b>Bases de datos</b>Replicadas para no perder ventas ni inventario.</li>
+      <li><b>Pagos seguros</b>Cifrado y pasarelas de pago certificadas.</li>
+    </ol>
+  </div>
+</section>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== PESTAÑA: PRESENTACIÓN =====================
+         📁 Coloca tus archivos en:   archivos/unidad-3/presentaciones/
+         ✏️ Y regístralos en:        assets/js/config.js → archivos["unidad-3"].presentaciones -->
+    <section class="panel" id="panel-presentacion" role="tabpanel" aria-labelledby="tab-presentacion" hidden>
+      <div class="files-head"><div><h2>Presentaciones</h2><p>Ábrelas aquí mismo o descárgalas.</p></div></div>
+      <div class="files" data-files="presentaciones" data-folder="archivos/unidad-3/presentaciones/"></div>
+    </section>
+
+    <!-- ===================== PESTAÑA: PRÁCTICAS =====================
+         📁 Coloca tus archivos en:   archivos/unidad-3/practicas/
+         ✏️ Y regístralos en:        assets/js/config.js → archivos["unidad-3"].practicas -->
+    <section class="panel" id="panel-practicas" role="tabpanel" aria-labelledby="tab-practicas" hidden>
+      <div class="files-head"><div><h2>Prácticas</h2><p>Archivos de las prácticas realizadas en esta unidad.</p></div></div>
+      <div class="files" data-files="practicas" data-folder="archivos/unidad-3/practicas/"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ===================== PIE DE PÁGINA =====================
+     Tus enlaces de redes se configuran en assets/js/config.js → redes -->
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="signature reveal">Created by <span data-autor>Dannie</span></p>
+    <ul class="socials">
+      <li><a class="social glass ig reveal" data-social="instagram" href="#" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg></a></li>
+      <li><a class="social glass fb reveal" data-social="facebook" href="#" target="_blank" rel="noopener me" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-1.6 19.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 12 2z"/></svg></a></li>
+      <li><a class="social glass li reveal" data-social="linkedin" href="#" target="_blank" rel="noopener me" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3h15A1.5 1.5 0 0 1 21 4.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-15A1.5 1.5 0 0 1 4.5 3zm2.1 6.8V18h2.6V9.8H6.6zM7.9 5.6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM10.9 9.8V18h2.6v-4.3c0-1.1.2-2.3 1.7-2.3 1.4 0 1.4 1.3 1.4 2.4V18h2.6v-4.7c0-2.3-.5-4-3.2-4-1.3 0-2.2.7-2.5 1.4V9.8h-2.6z"/></svg></a></li>
+    </ul>
+    <div class="foot-meta">
+      <span>Instituto Tecnológico de Saltillo</span><span>·</span><span>Arquitectura de Computadoras</span><span>·</span><span>© <span data-year>2026</span></span><span>·</span><a href="#top">Volver arriba ↑</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
